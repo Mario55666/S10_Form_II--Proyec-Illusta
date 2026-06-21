@@ -186,6 +186,41 @@
             .reference-gallery { grid-template-columns: 1fr; }
             .narrative-dimensions { grid-template-columns: 1fr; }
         }
+
+        /* ── SEPARADOR DE SECCIONES ── */
+        .section-divider { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1.5rem; }
+        .section-divider-line { flex: 1; height: 1px; background: var(--border); }
+        .section-divider-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); white-space: nowrap; padding: 0.3rem 1rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 20px; }
+        .section-block { background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; }
+        .section-block-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .section-block-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .icon-estudiante { background: linear-gradient(135deg, #54a0ff, #2e86de); }
+        .icon-protagonista { background: linear-gradient(135deg, #e94560, #ff6b6b); }
+        .icon-secundario { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .section-block-title { font-size: 1rem; font-weight: 700; }
+        .section-block-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+        /* ── PERSONAJES SECUNDARIOS ── */
+        .sec-char-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+        .sec-char-card { background: rgba(168,85,247,0.06); border: 1px solid rgba(168,85,247,0.2); border-radius: 14px; padding: 1.25rem; position: relative; animation: fadeIn 0.3s ease; }
+        .sec-char-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .sec-char-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(168,85,247,0.2); color: #c084fc; padding: 0.25rem 0.75rem; border-radius: 20px; border: 1px solid rgba(168,85,247,0.3); }
+        .sec-char-remove { background: rgba(233,69,96,0.1); border: 1px solid rgba(233,69,96,0.2); color: var(--highlight); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; transition: all 0.2s; }
+        .sec-char-remove:hover { background: var(--highlight); color: white; }
+        .sec-char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+        .sec-char-input { width: 100%; padding: 0.7rem 0.9rem; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(168,85,247,0.25); border-radius: 10px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.88rem; transition: all 0.2s; }
+        .sec-char-input:focus { outline: none; border-color: #a855f7; background: rgba(168,85,247,0.06); }
+        .sec-char-input::placeholder { color: var(--text-muted); }
+        .sec-char-textarea { width: 100%; min-height: 80px; padding: 0.7rem 0.9rem; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(168,85,247,0.25); border-radius: 10px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.88rem; resize: vertical; line-height: 1.6; transition: all 0.2s; }
+        .sec-char-textarea:focus { outline: none; border-color: #a855f7; background: rgba(168,85,247,0.06); }
+        .sec-char-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.35rem; display: block; }
+        .btn-add-char { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.5rem; background: rgba(168,85,247,0.1); border: 1.5px dashed rgba(168,85,247,0.4); border-radius: 12px; color: #c084fc; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; transition: all 0.25s; width: 100%; justify-content: center; margin-top: 0.75rem; }
+        .btn-add-char:hover { background: rgba(168,85,247,0.18); border-color: #a855f7; transform: translateY(-1px); }
+        .sec-char-rol-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+        .sec-rol-tag { padding: 0.3rem 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; color: var(--text-muted); }
+        .sec-rol-tag:hover { border-color: rgba(168,85,247,0.4); color: #c084fc; }
+        .sec-rol-tag.selected { background: rgba(168,85,247,0.2); border-color: #a855f7; color: #c084fc; }
+        .empty-sec-msg { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.88rem; }
+        .empty-sec-msg i { display: block; font-size: 1.8rem; margin-bottom: 0.5rem; opacity: 0.4; }
     </style>
 </head>
 <body>
@@ -229,14 +264,10 @@
                 </div>
                 <div class="step" data-step="4" onclick="goToStep(4)">
                     <div class="step-circle">4</div>
-                    <span class="step-label">Acción y Conflicto</span>
+                    <span class="step-label">Fuentes</span>
                 </div>
                 <div class="step" data-step="5" onclick="goToStep(5)">
                     <div class="step-circle">5</div>
-                    <span class="step-label">Fuentes</span>
-                </div>
-                <div class="step" data-step="6" onclick="goToStep(6)">
-                    <div class="step-circle">6</div>
                     <span class="step-label">Revisión</span>
                 </div>
             </div>
@@ -257,70 +288,115 @@
                         </div>
                     </div>
 
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label">Nombres del Estudiante <span class="required">*</span></label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-user input-icon"></i>
-                                <input type="text" class="form-input" id="nombres" placeholder="Ej: María Fernanda" required>
+
+                    <!-- ══ BLOQUE A: DATOS DEL ESTUDIANTE ══ -->
+                    <div class="section-block">
+                        <div class="section-block-header">
+                            <div class="section-block-icon icon-estudiante"><i class="fas fa-user-graduate"></i></div>
+                            <div>
+                                <div class="section-block-title">Datos del Estudiante</div>
+                                <div class="section-block-sub">Información académica personal — no forma parte del personaje</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Apellidos del Estudiante <span class="required">*</span></label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-user input-icon"></i>
-                                <input type="text" class="form-input" id="apellidos" placeholder="Ej: López García" required>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nombres <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" class="form-input" id="nombres" placeholder="Ej: María Fernanda" required>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Correo Electrónico <span class="required">*</span></label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-envelope input-icon"></i>
-                                <input type="email" class="form-input" id="email" placeholder="Ej: maria.lopez@email.com" required>
+                            <div class="form-group">
+                                <label class="form-label">Apellidos <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" class="form-input" id="apellidos" placeholder="Ej: López García" required>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Código de Estudiante</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-id-card input-icon"></i>
-                                <input type="text" class="form-input" id="codigo" placeholder="Ej: 20230001">
+                            <div class="form-group">
+                                <label class="form-label">Correo Electrónico <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" class="form-input" id="email" placeholder="Ej: maria.lopez@email.com" required>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Nombre del Personaje <span class="required">*</span></label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-signature input-icon"></i>
-                                <input type="text" class="form-input" id="nombrePersonaje" placeholder="Ej: Pipo el Explorador" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Edad Aproximada</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-birthday-cake input-icon"></i>
-                                <input type="text" class="form-input" id="edadPersonaje" placeholder="Ej: 8 años">
-                            </div>
-                        </div>
-                        <div class="form-group full-width">
-                            <label class="form-label">Tipo de Personaje</label>
-                            <div class="attribute-tags">
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="humano"><i class="fas fa-child"></i> Humano</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="animal"><i class="fas fa-paw"></i> Animal</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="fantasia"><i class="fas fa-dragon"></i> Fantasía</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="robot"><i class="fas fa-robot"></i> Robot</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="hibrido"><i class="fas fa-dna"></i> Híbrido</div>
-                            </div>
-                        </div>
-                        <div class="form-group full-width">
-                            <label class="form-label">Rol en la Infografía</label>
-                            <div class="attribute-tags">
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="narrador"><i class="fas fa-microphone"></i> Narrador</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="guia"><i class="fas fa-compass"></i> Guía</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="protagonista"><i class="fas fa-star"></i> Protagonista</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="educador"><i class="fas fa-chalkboard-teacher"></i> Educador</div>
-                                <div class="attribute-tag" onclick="toggleTag(this)" data-value="aventurero"><i class="fas fa-hiking"></i> Aventurero</div>
+                            <div class="form-group">
+                                <label class="form-label">Código de Estudiante</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-id-card input-icon"></i>
+                                    <input type="text" class="form-input" id="codigo" placeholder="Ej: 20230001">
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- ══ BLOQUE B: PERSONAJE PRINCIPAL ══ -->
+                    <div class="section-block" style="border-color: rgba(233,69,96,0.2); background: rgba(233,69,96,0.03);">
+                        <div class="section-block-header">
+                            <div class="section-block-icon icon-protagonista"><i class="fas fa-star"></i></div>
+                            <div>
+                                <div class="section-block-title">Personaje Principal</div>
+                                <div class="section-block-sub">El personaje protagonista que guiará la infografía</div>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nombre del Personaje <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-signature input-icon"></i>
+                                    <input type="text" class="form-input" id="nombrePersonaje" placeholder="Ej: Pipo el Explorador" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Edad Aproximada</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-birthday-cake input-icon"></i>
+                                    <input type="text" class="form-input" id="edadPersonaje" placeholder="Ej: 8 años">
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Tipo de Personaje</label>
+                                <div class="attribute-tags">
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="humano"><i class="fas fa-child"></i> Humano</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="animal"><i class="fas fa-paw"></i> Animal</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="fantasia"><i class="fas fa-dragon"></i> Fantasía</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="robot"><i class="fas fa-robot"></i> Robot</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="hibrido"><i class="fas fa-dna"></i> Híbrido</div>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Rol en la Infografía</label>
+                                <div class="attribute-tags">
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="narrador"><i class="fas fa-microphone"></i> Narrador</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="guia"><i class="fas fa-compass"></i> Guía</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="protagonista"><i class="fas fa-star"></i> Protagonista</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="educador"><i class="fas fa-chalkboard-teacher"></i> Educador</div>
+                                    <div class="attribute-tag" onclick="toggleTag(this)" data-value="aventurero"><i class="fas fa-hiking"></i> Aventurero</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ══ BLOQUE C: PERSONAJES SECUNDARIOS ══ -->
+                    <div class="section-block" style="border-color: rgba(168,85,247,0.2); background: rgba(168,85,247,0.03);">
+                        <div class="section-block-header">
+                            <div class="section-block-icon icon-secundario"><i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="section-block-title">Personajes Secundarios</div>
+                                <div class="section-block-sub">Aliados, antagonistas u otros personajes que complementan la narrativa</div>
+                            </div>
+                        </div>
+                        <div class="sec-char-list" id="secCharList">
+                            <div class="empty-sec-msg" id="secEmptyMsg">
+                                <i class="fas fa-user-plus"></i>
+                                Aún no has agregado personajes secundarios.<br>Puedes agregar hasta 4 personajes de apoyo narrativo.
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-char" onclick="agregarPersonajeSecundario()" id="btnAddSecChar">
+                            <i class="fas fa-plus-circle"></i> Agregar Personaje Secundario
+                        </button>
+                    </div>
+
                 </div>
 
                 <!-- Galería de Referencias con Imágenes Embebidas -->
@@ -451,53 +527,28 @@
 
                     <div class="form-grid">
                         <div class="form-group full-width">
-                            <label class="form-label">Paleta de Colores — Armonías Cromáticas Narrativas</label>
-                            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.2rem;">
-                                Elige primero el <strong>tono emocional</strong> de tu historia y luego selecciona la <strong>armonía cromática</strong> que mejor la emblematiza. El sistema generará una paleta sugerida basada en principios de teoría del color.
-                            </p>
-
-                            <!-- PASO A: TONO EMOCIONAL -->
-                            <div style="margin-bottom: 1.5rem;">
-                                <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem;">① Tono emocional de la historia</p>
-                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;" id="tonoEmocionalBtns">
-                                    <button type="button" class="tono-btn" data-tono="aventura" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #ff9f43;background:transparent;color:#ff9f43;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">⚡ Aventura</button>
-                                    <button type="button" class="tono-btn" data-tono="ternura" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #ff6b9d;background:transparent;color:#ff6b9d;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">💕 Ternura</button>
-                                    <button type="button" class="tono-btn" data-tono="sabiduria" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #5f27cd;background:transparent;color:#5f27cd;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🔮 Sabiduría</button>
-                                    <button type="button" class="tono-btn" data-tono="esperanza" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #1dd1a1;background:transparent;color:#1dd1a1;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🌱 Esperanza</button>
-                                    <button type="button" class="tono-btn" data-tono="misterio" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #341f97;background:transparent;color:#341f97;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🌑 Misterio</button>
-                                    <button type="button" class="tono-btn" data-tono="humor" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #feca57;background:transparent;color:#b8860b;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">😄 Humor</button>
-                                    <button type="button" class="tono-btn" data-tono="drama" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #e94560;background:transparent;color:#e94560;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🎭 Drama</button>
-                                    <button type="button" class="tono-btn" data-tono="ciencia" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #48dbfb;background:transparent;color:#0a9cbf;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🔬 Ciencia</button>
-                                    <button type="button" class="tono-btn" data-tono="naturaleza" onclick="seleccionarTono(this)" style="padding:0.4rem 0.9rem;border-radius:20px;border:1.5px solid #10ac84;background:transparent;color:#10ac84;font-size:0.8rem;cursor:pointer;transition:all 0.2s;">🌿 Naturaleza</button>
-                                </div>
+                            <label class="form-label">Paleta de Colores Principales (Inspirada en Referencias)</label>
+                            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Selecciona colores que evoquen las emociones de tu personaje. Observa cómo Garfield usa naranja para energía, Mafalda usa amarillo para calidez, la Pantera usa rosa para elegancia.</p>
+                            <div class="color-picker-grid">
+                                <div class="color-option selected" style="background: #e94560;" data-color="Rojo Coral" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #ff6b6b;" data-color="Rosa" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #feca57;" data-color="Amarillo" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #ff9f43;" data-color="Naranja" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #48dbfb;" data-color="Celeste" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #0abde3;" data-color="Turquesa" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #1dd1a1;" data-color="Verde Menta" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #10ac84;" data-color="Verde Esmeralda" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #5f27cd;" data-color="Púrpura" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #341f97;" data-color="Índigo" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #f368e0;" data-color="Fucsia" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #ff9ff3;" data-color="Rosa Pastel" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #54a0ff;" data-color="Azul Cielo" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #2e86de;" data-color="Azul Rey" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #ee5a24;" data-color="Rojo Anaranjado" onclick="selectColor(this)"></div>
+                                <div class="color-option" style="background: #00d2d3;" data-color="Cyan" onclick="selectColor(this)"></div>
                             </div>
-
-                            <!-- PASO B: TIPO DE ARMONÍA -->
-                            <div style="margin-bottom: 1.5rem; display:none;" id="armoniaSelector">
-                                <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem;">② Estrategia de armonía cromática</p>
-                                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 0.75rem;" id="armoniaCards"></div>
-                            </div>
-
-                            <!-- PASO C: PALETA GENERADA -->
-                            <div id="paletaGenerada" style="display:none; margin-bottom:1.5rem;">
-                                <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem;">③ Paleta sugerida para tu personaje</p>
-                                <div id="paletaSwatches" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;"></div>
-                                <div id="paletaDescripcion" style="font-size:0.85rem;color:var(--text-muted);padding:0.75rem;background:rgba(255,255,255,0.04);border-radius:8px;border-left:3px solid var(--primary);"></div>
-                                <div id="referenciaHistorica" style="margin-top:0.6rem;font-size:0.8rem;color:var(--text-muted);font-style:italic;"></div>
-                                <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-                                    <button type="button" onclick="aceptarPaleta()" style="padding:0.5rem 1.2rem;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:0.85rem;cursor:pointer;">
-                                        <i class="fas fa-check"></i> Usar esta paleta
-                                    </button>
-                                    <button type="button" onclick="resetPaleta()" style="padding:0.5rem 1.2rem;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:8px;font-size:0.85rem;cursor:pointer;">
-                                        ↺ Cambiar armonía
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- INDICADOR COLORES SELECCIONADOS -->
-                            <div id="colorSwatchesActivos" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;"></div>
-                            <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
-                                <i class="fas fa-palette"></i> Colores seleccionados: <span id="selectedColors">Rojo Coral</span>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
+                                <i class="fas fa-info-circle"></i> Colores seleccionados: <span id="selectedColors">Rojo Coral</span>
                             </p>
                         </div>
 
@@ -634,199 +685,8 @@
                 </div>
             </div>
 
-            
-            <!-- PASO 3.6 (PASO 4): ACCIÓN, CONFLICTO Y FUNCIÓN NARRATIVA -->
+            <!-- PASO 4: FUENTES Y CRÉDITOS -->
             <div class="form-section" id="step4">
-                <div class="section-card">
-                    <div class="section-header">
-                        <div class="section-icon" style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%);"><i class="fas fa-bolt"></i></div>
-                        <div class="section-title-group">
-                            <h2>3.6 Acción, Conflicto y Función Narrativa</h2>
-                            <p>Define el motor de la historia: lo que hace al personaje vivible y memorable para otras personas</p>
-                        </div>
-                    </div>
-
-                    <!-- MOTIVACIÓN Y CONFLICTO -->
-                    <div class="subsection">
-                        <h3 class="subsection-title"><i class="fas fa-fire"></i> Motivación y Conflicto</h3>
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="metaPrincipal">Meta u Objetivo Principal *</label>
-                                <input type="text" id="metaPrincipal" class="form-input"
-                                    placeholder="¿Qué quiere lograr tu personaje? Ej: Enseñar a los niños a reciclar"
-                                    required>
-                                <span class="form-hint">Sin una meta clara no hay historia, solo descripción.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="obstaculoCentral">Obstáculo o Conflicto Central *</label>
-                                <input type="text" id="obstaculoCentral" class="form-input"
-                                    placeholder="¿Qué se lo impide? Ej: La ciudad produce demasiada basura"
-                                    required>
-                                <span class="form-hint">El conflicto genera tensión narrativa y engancha al lector.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="miedoDebilidad">Miedo o Debilidad del Personaje</label>
-                                <input type="text" id="miedoDebilidad" class="form-input"
-                                    placeholder="Ej: Le aterra el desorden, nunca termina lo que empieza">
-                                <span class="form-hint">Su punto vulnerable lo humaniza y genera empatía en el lector.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="fraseIconica">Frase o Lema Icónico *</label>
-                                <input type="text" id="fraseIconica" class="form-input"
-                                    placeholder='Ej: "¡El mundo empieza limpio contigo!" o "¿Y la humanidad?"'
-                                    required>
-                                <span class="form-hint">La expresión que condensa su identidad y se memoriza.</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SECUENCIA DE ACCIONES -->
-                    <div class="subsection" style="margin-top:2rem;">
-                        <h3 class="subsection-title"><i class="fas fa-film"></i> Secuencia de Hechos (Episodios)</h3>
-                        <div class="form-group">
-                            <label class="form-label" for="hechoDesencadenante">Hecho Desencadenante *</label>
-                            <input type="text" id="hechoDesencadenante" class="form-input"
-                                placeholder="El evento que pone en marcha la historia. ¿Qué lo llevó a existir o actuar?"
-                                required>
-                        </div>
-                        <div class="form-group" style="margin-top:1rem;">
-                            <label class="form-label" for="secuenciaAcciones">Secuencia de Acciones Principales *</label>
-                            <textarea id="secuenciaAcciones" class="form-input" rows="4"
-                                placeholder="Describe en orden las acciones concretas que realiza el personaje en la infografía. Ej: 1) Llega al barrio, 2) Observa el problema, 3) Convoca a los vecinos, 4) Propone soluciones..."
-                                required style="resize:vertical;"></textarea>
-                            <span class="form-hint">Responde: ¿qué hace?, ¿cómo actúa?, ¿en qué orden?</span>
-                        </div>
-                        <div class="form-group" style="margin-top:1rem;">
-                            <label class="form-label" for="desenlace">Consecuencias o Desenlace *</label>
-                            <input type="text" id="desenlace" class="form-input"
-                                placeholder="El estado final de los hechos narrados. ¿Cómo cierra la historia?"
-                                required>
-                        </div>
-                        <div class="form-group" style="margin-top:1rem;">
-                            <label class="form-label" for="logrosFracasos">Logros y Fracasos del Personaje</label>
-                            <textarea id="logrosFracasos" class="form-input" rows="3"
-                                placeholder="¿En qué momento triunfa? ¿En qué momento falla? Estos momentos demuestran su carácter."
-                                style="resize:vertical;"></textarea>
-                        </div>
-                    </div>
-
-                    <!-- DIMENSIÓN SENSORIAL -->
-                    <div class="subsection" style="margin-top:2rem;">
-                        <h3 class="subsection-title"><i class="fas fa-hand-sparkles"></i> Dimensión Sensorial y Expresiva</h3>
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="objetosIconicos">Objetos o Accesorios Icónicos *</label>
-                                <input type="text" id="objetosIconicos" class="form-input"
-                                    placeholder="Lo que siempre lleva consigo. Ej: lupa, mochila verde, linterna"
-                                    required>
-                                <span class="form-hint">Define al personaje visualmente como la bufanda de Mafalda o el sombrero de Odiseo.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="gustosManias">Gustos, Manías y Rituales</label>
-                                <input type="text" id="gustosManias" class="form-input"
-                                    placeholder="Ej: Odia la sopa (Mafalda), ama el lunes de descanso (Garfield)">
-                                <span class="form-hint">Los detalles cotidianos hacen al personaje real y cercano.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="vozCaracteristica">Voz o Expresión Característica</label>
-                                <input type="text" id="vozCaracteristica" class="form-input"
-                                    placeholder="¿Cómo habla? Muletillas, tono, acento, ritmo de sus frases">
-                                <span class="form-hint">Clave para la narración oral y el texto de la infografía.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="gestualidadMovimiento">Gestualidad y Movimiento Característico</label>
-                                <input type="text" id="gestualidadMovimiento" class="form-input"
-                                    placeholder="¿Cómo se desplaza? ¿Qué pose adopta? Ej: siempre inclina la cabeza al preguntar">
-                                <span class="form-hint">Información esencial para el ilustrador de la infografía.</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FUNCIÓN PEDAGÓGICA -->
-                    <div class="subsection" style="margin-top:2rem;">
-                        <h3 class="subsection-title"><i class="fas fa-chalkboard-teacher"></i> Función Pedagógica en la Infografía</h3>
-                        <div class="form-grid-2">
-                            <div class="form-group" style="grid-column:1/-1;">
-                                <label class="form-label" for="tituloInfografia">Título de la Infografía *</label>
-                                <input type="text" id="tituloInfografia" class="form-input"
-                                    placeholder="Ej: El Ciclo del Agua con Pipo el Zorro Curioso"
-                                    required>
-                                <span class="form-hint">El título identifica la infografía completa, no solo al personaje.</span>
-                            </div>
-                            <div class="form-group" style="grid-column:1/-1;">
-                                <label class="form-label" for="introduccionInfografia">Introducción de la Infografía *</label>
-                                <textarea id="introduccionInfografia" class="form-textarea" maxlength="400"
-                                    placeholder="Párrafo introductorio que aparecerá en la infografía. Presenta el tema, el personaje guía y la relevancia del contenido para el lector. Máx. 400 caracteres."
-                                    required style="min-height:90px;"></textarea>
-                                <span class="form-hint">Esta introducción acompaña al personaje en la infografía como texto de apertura.</span>
-                            </div>
-                                                        <div class="form-group">
-                                <label class="form-label" for="publicoObjetivo">Público al que va dirigido *</label>
-                                <input type="text" id="publicoObjetivo" class="form-input"
-                                    placeholder="Ej: Niños de 6 a 9 años de primaria urbana en Lima"
-                                    required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="temaInfografia">Tema de la Infografía que Narra *</label>
-                                <input type="text" id="temaInfografia" class="form-input"
-                                    placeholder="El contenido informativo que el personaje guía o explica. Ej: el ciclo del agua"
-                                    required>
-                                <span class="form-hint">Sin este campo el personaje no tiene función narrativa dentro de la infografía.</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="mensajeCentral">Mensaje o Enseñanza Central *</label>
-                                <input type="text" id="mensajeCentral" class="form-input"
-                                    placeholder="La idea clave que el lector debe llevarse al terminar de leer"
-                                    required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="tipoNarracion">Tipo de Narración *</label>
-                                <select id="tipoNarracion" class="form-input" required>
-                                    <option value="">Selecciona el tipo...</option>
-                                    <option value="narrativa">Narrativa — cuenta una historia completa con todos los elementos</option>
-                                    <option value="semi-narrativa">Semi-narrativa — cuenta parte de la historia con elementos descriptivos</option>
-                                    <option value="descriptiva">Descriptiva — no tiene relato, predomina la descripción</option>
-                                </select>
-                                <span class="form-hint">Cada tipo responde preguntas distintas y determina la estructura visual.</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CRÉDITO DE AUTORÍA -->
-                    <div class="subsection" style="margin-top:2rem; padding:1.5rem; background: rgba(108,92,231,0.07); border:1px solid rgba(108,92,231,0.2); border-radius:12px;">
-                        <h3 class="subsection-title" style="color:#6c5ce7;"><i class="fas fa-id-card"></i> Crédito de Autoría (Campo Obligatorio)</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Según los requerimientos de la infografía: titular, texto, cuerpo, <strong>fuente y crédito de autor</strong> son componentes estructurales obligatorios.</p>
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="autorNombre">Nombre completo del autor/estudiante *</label>
-                                <input type="text" id="autorNombre" class="form-input"
-                                    placeholder="Como debe aparecer en el crédito de la infografía"
-                                    required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="autorInstitucion">Institución, Curso y Año *</label>
-                                <input type="text" id="autorInstitucion" class="form-input"
-                                    placeholder="Ej: IDC — Proyecto Ilustrador — 2026"
-                                    required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="autorContacto">Correo de Contacto del Autor</label>
-                                <input type="email" id="autorContacto" class="form-input"
-                                    placeholder="correo@estudiante.edu.pe">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="versionObra">Versión / Entrega</label>
-                                <input type="text" id="versionObra" class="form-input"
-                                    placeholder="Ej: v1.0 — Primera entrega — Junio 2026">
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- PASO 5: FUENTES Y CRÉDITOS -->
-            <div class="form-section" id="step5">
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-icon" style="background: linear-gradient(135deg, #00d9a5 0%, #00b894 100%);"><i class="fas fa-book-open"></i></div>
@@ -844,7 +704,7 @@
                         <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Al hacer clic en "Enviar Formulario", los datos se enviarán al siguiente correo electrónico del docente:</p>
                         <div class="email-display">
                             <i class="fas fa-envelope"></i>
-                            <span id="destinoEmail">mquiroz@idc.edu.pe</span>
+                            <span id="destinoEmail">mario.quiroz@idc.edu.pe</span>
                         </div>
                         <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.75rem;"><i class="fas fa-info-circle"></i> Este correo está configurado para recibir las entregas del curso Proyecto Ilustrador 2026.</p>
                     </div>
@@ -899,8 +759,8 @@
                 </div>
             </div>
 
-            <!-- PASO 6: REVISIÓN FINAL -->
-            <div class="form-section" id="step6">
+            <!-- PASO 5: REVISIÓN FINAL -->
+            <div class="form-section" id="step5">
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-icon" style="background: linear-gradient(135deg, #00d9a5 0%, #00b894 100%);"><i class="fas fa-check-double"></i></div>
@@ -945,42 +805,6 @@
                             <div class="preview-value" id="previewDescripcion">-</div>
                         </div>
                         <div class="preview-section">
-                            <div class="preview-label">Meta / Objetivo Principal</div>
-                            <div class="preview-value" id="previewMeta">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Obstáculo Central</div>
-                            <div class="preview-value" id="previewObstaculo">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Frase Icónica</div>
-                            <div class="preview-value" id="previewFrase">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Título de la Infografía</div>
-                            <div class="preview-value" id="previewTituloInfografia">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Introducción</div>
-                            <div class="preview-value" id="previewIntroduccion">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Tema de la Infografía</div>
-                            <div class="preview-value" id="previewTema">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Mensaje Central</div>
-                            <div class="preview-value" id="previewMensaje">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Público Objetivo</div>
-                            <div class="preview-value" id="previewPublico">-</div>
-                        </div>
-                        <div class="preview-section">
-                            <div class="preview-label">Crédito del Autor</div>
-                            <div class="preview-value" id="previewAutor">-</div>
-                        </div>
-                        <div class="preview-section">
                             <div class="preview-label">Fuentes de Información</div>
                             <div class="preview-value" id="previewFuentes">-</div>
                         </div>
@@ -993,32 +817,12 @@
                             <div class="preview-value" id="previewCopyright">-</div>
                         </div>
                         <div class="preview-section">
+                            <div class="preview-label">Personajes Secundarios</div>
+                            <div class="preview-value" id="previewSecundarios">-</div>
+                        </div>
+                        <div class="preview-section">
                             <div class="preview-label">Destino de Envío</div>
                             <div class="preview-value" id="previewDestino">mquiroz@idc.edu.pe</div>
-                        </div>
-                    </div>
-
-                    <!-- BOTONES DE ACCIÓN -->
-                    <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;justify-content:center;">
-                        <button type="button" onclick="generarPromptInfografia()" style="padding:0.7rem 1.4rem;background:linear-gradient(135deg,#5f27cd,#341f97);color:#fff;border:none;border-radius:10px;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
-                            <i class="fas fa-magic"></i> Generar Prompt Infografía
-                        </button>
-                        <button type="button" onclick="generarInformePDF()" style="padding:0.7rem 1.4rem;background:linear-gradient(135deg,#e94560,#c0392b);color:#fff;border:none;border-radius:10px;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
-                            <i class="fas fa-file-pdf"></i> Generar Informe PDF
-                        </button>
-                    </div>
-
-                    <!-- MODAL PROMPT -->
-                    <div id="modalPromptInfografia" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;overflow-y:auto;">
-                        <div style="background:var(--surface);max-width:760px;margin:40px auto;border-radius:16px;padding:2rem;position:relative;">
-                            <button onclick="document.getElementById('modalPromptInfografia').style.display='none'" style="position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:var(--text-muted);font-size:1.4rem;cursor:pointer;">×</button>
-                            <h3 style="margin-bottom:0.5rem;"><i class="fas fa-magic" style="color:#5f27cd;"></i> Prompt para Infografía con Personaje Narrativo</h3>
-                            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;">Copia este prompt y pégalo en ChatGPT, Gemini o Claude para obtener una estructura completa de tu infografía.</p>
-                            <textarea id="promptInfografiaTexto" readonly style="width:100%;min-height:380px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:0.82rem;color:var(--text);line-height:1.6;resize:vertical;"></textarea>
-                            <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap;">
-                                <button onclick="copiarPrompt()" style="padding:0.5rem 1.2rem;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:0.85rem;cursor:pointer;"><i class="fas fa-copy"></i> Copiar Prompt</button>
-                                <button onclick="document.getElementById('modalPromptInfografia').style.display='none'" style="padding:0.5rem 1.2rem;background:transparent;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;cursor:pointer;color:var(--text-muted);">Cerrar</button>
-                            </div>
                         </div>
                     </div>
 
@@ -1028,11 +832,8 @@
                             <strong>Verificación Pre-Envío</strong>
                         </div>
                         <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-left: 1.5rem;">
-                            <li>¿Todos los campos obligatorios (*) están completos (incluye Paso 3.6)?</li>
+                            <li>¿Todos los campos obligatorios (*) están completos?</li>
                             <li>¿La descripción no excede los 500 caracteres?</li>
-                            <li>¿Definiste la meta, el obstáculo y la frase icónica del personaje?</li>
-                            <li>¿Especificaste el tema de la infografía y el mensaje central?</li>
-                            <li>¿Está completo el crédito de autoría con nombre e institución?</li>
                             <li>¿Has agregado mínimo 2 fuentes de información?</li>
                             <li>¿Has agregado mínimo 2 créditos de imágenes?</li>
                             <li>¿Las notas de derechos de autor son claras?</li>
@@ -1065,7 +866,7 @@
             <h2>¡Formulario Enviado!</h2>
             <p>Tu personaje ha sido registrado exitosamente. Los datos serán revisados por el docente.</p>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-                <i class="fas fa-envelope"></i> Destino: <strong>mquiroz@idc.edu.pe</strong>
+                <i class="fas fa-envelope"></i> Destino: <strong>mario.quiroz@idc.edu.pe</strong>
             </p>
             <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 1.5rem;">
                 <i class="fas fa-times"></i> Cerrar
@@ -1097,11 +898,11 @@
 
     <script>
         let currentStep = 1;
-        const totalSteps = 6;
+        const totalSteps = 5;
         let sources = [];
         let imageCredits = [];
         let selectedColorsList = ['Rojo Coral'];
-        const DESTINO_EMAIL = 'mquiroz@idc.edu.pe';
+        const DESTINO_EMAIL = 'mario.quiroz@idc.edu.pe';
 
         function createParticles() {
             const container = document.getElementById('particles');
@@ -1266,151 +1067,23 @@
             document.getElementById('previewEstilo').textContent = estilo;
             document.getElementById('previewExpresion').textContent = expresion;
             document.getElementById('previewDescripcion').textContent = descripcion || 'No completado';
-            // Nuevos campos paso 3.6
-            const metaPrincipal = document.getElementById('metaPrincipal') ? document.getElementById('metaPrincipal').value : '';
-            const obstaculoCentral = document.getElementById('obstaculoCentral') ? document.getElementById('obstaculoCentral').value : '';
-            const fraseIconica = document.getElementById('fraseIconica') ? document.getElementById('fraseIconica').value : '';
-            const temaInfografia = document.getElementById('temaInfografia') ? document.getElementById('temaInfografia').value : '';
-            const tituloInfografia = document.getElementById('tituloInfografia') ? document.getElementById('tituloInfografia').value : '';
-            const introduccionInfografia = document.getElementById('introduccionInfografia') ? document.getElementById('introduccionInfografia').value : '';
-            const mensajeCentral = document.getElementById('mensajeCentral') ? document.getElementById('mensajeCentral').value : '';
-            const autorNombre = document.getElementById('autorNombre') ? document.getElementById('autorNombre').value : '';
-            const publicoObjetivo = document.getElementById('publicoObjetivo') ? document.getElementById('publicoObjetivo').value : '';
-            
-            if(document.getElementById('previewMeta')) document.getElementById('previewMeta').textContent = metaPrincipal || 'No completado';
-            if(document.getElementById('previewObstaculo')) document.getElementById('previewObstaculo').textContent = obstaculoCentral || 'No completado';
-            if(document.getElementById('previewFrase')) document.getElementById('previewFrase').textContent = fraseIconica || 'No completado';
-            if(document.getElementById('previewTituloInfografia')) document.getElementById('previewTituloInfografia').textContent = tituloInfografia || '—';
-            if(document.getElementById('previewIntroduccion')) document.getElementById('previewIntroduccion').textContent = introduccionInfografia || '—';
-            if(document.getElementById('previewTema')) document.getElementById('previewTema').textContent = temaInfografia || 'No completado';
-            if(document.getElementById('previewMensaje')) document.getElementById('previewMensaje').textContent = mensajeCentral || 'No completado';
-            if(document.getElementById('previewAutor')) document.getElementById('previewAutor').textContent = autorNombre || 'No completado';
-            if(document.getElementById('previewPublico')) document.getElementById('previewPublico').textContent = publicoObjetivo || 'No completado';
-
             document.getElementById('previewFuentes').textContent = sources.length > 0 ? sources.join('; ') : 'No agregadas';
             document.getElementById('previewCreditos').textContent = imageCredits.length > 0 ? imageCredits.join('; ') : 'No agregados';
             document.getElementById('previewCopyright').textContent = copyright || 'No especificado';
+
+            // Personajes secundarios
+            const secCards = document.querySelectorAll('.sec-char-card');
+            if (secCards.length > 0) {
+                const secResumen = Array.from(secCards).map((c, i) => {
+                    const nom = c.querySelector('.sec-nombre')?.value?.trim() || 'Sin nombre';
+                    const rol = c.querySelector('.sec-rol-tag.selected')?.textContent?.trim() || 'Sin rol';
+                    return `${i+1}. ${nom} (${rol})`;
+                }).join(' | ');
+                document.getElementById('previewSecundarios').textContent = secResumen;
+            } else {
+                document.getElementById('previewSecundarios').textContent = 'No agregados';
+            }
         }
-
-        
-        // ===== SISTEMA DE ARMONÍAS CROMÁTICAS NARRATIVAS =====
-        const ARMONIAS_DATA = {
-            aventura: { armonias: [
-                { tipo: 'complementaria', nombre: 'Complementaria Energética', descripcion: 'Naranja vibrante + azul profundo. Tensión visual que comunica acción y riesgo. El contraste máximo emblematiza el choque entre el héroe y el obstáculo.', colores: [{hex:'#FF8C00',nombre:'Naranja Fuego'},{hex:'#1E3A8A',nombre:'Azul Océano'},{hex:'#FFC44D',nombre:'Dorado Acento'},{hex:'#FFFFFF',nombre:'Blanco Fondo'}], referencia: '📖 Tintin, Las Tortugas Ninja, Indiana Jones — contraste que transmite dinamismo instantáneo.' },
-                { tipo: 'triada', nombre: 'Tríada Primaria Heroica', descripcion: 'Rojo + amarillo + azul. La armonía más directa y universal para héroes. Cada color ocupa su rol: rojo = acción, amarillo = energía, azul = dirección.', colores: [{hex:'#E63946',nombre:'Rojo Héroe'},{hex:'#FFD60A',nombre:'Amarillo Poder'},{hex:'#023E8A',nombre:'Azul Guía'},{hex:'#F8F9FA',nombre:'Blanco Neutro'}], referencia: '📖 Superman, Wonder Woman, Captain America — la tríada primaria es el estándar del héroe.' },
-                { tipo: 'analogica', nombre: 'Análoga Cálida Intensa', descripcion: 'Rojo – naranja – amarillo. Progresión que transmite urgencia creciente. Ideal para personajes que evolucionan de la calma a la acción.', colores: [{hex:'#EF233C',nombre:'Rojo Urgente'},{hex:'#F77F00',nombre:'Naranja Medio'},{hex:'#FCBF49',nombre:'Amarillo Cálido'},{hex:'#1A1A2E',nombre:'Negro Profundo'}], referencia: '📖 Garfield, el León de Narnia, personajes de épica y combate.' }
-            ]},
-            ternura: { armonias: [
-                { tipo: 'analogica', nombre: 'Análoga Pastel Suave', descripcion: 'Rosa – melocotón – crema. Progresión de colores adyacentes en tono claro que evoca calidez, seguridad e infancia.', colores: [{hex:'#FFB5C8',nombre:'Rosa Suave'},{hex:'#FFCBA4',nombre:'Melocotón'},{hex:'#FFF0DC',nombre:'Crema'},{hex:'#7B2D8B',nombre:'Acento Violeta'}], referencia: '📖 Mafalda, Hello Kitty, Mirabel (Encanto) — la análoga pastel es sinónimo de personajes entrañables.' },
-                { tipo: 'monocromatica', nombre: 'Monocromática Rosa', descripcion: 'Un solo matiz en múltiples luminosidades. Desde el rosa pálido al rosa intenso. Transmite profundidad emocional sin distracción.', colores: [{hex:'#FFE5EC',nombre:'Rosa Pálido'},{hex:'#FFAFC2',nombre:'Rosa Medio'},{hex:'#FF6B9D',nombre:'Rosa Intenso'},{hex:'#C9184A',nombre:'Rosa Profundo'}], referencia: '📖 La Pantera Rosa, Peppa Pig — la monocromática construye identidad de marca icónica.' },
-                { tipo: 'complementaria', nombre: 'Complementaria Dulce', descripcion: 'Rosa + verde menta. La combinación más usada en personajes infantiles. El verde aporta frescura y equilibra la dulzura del rosa.', colores: [{hex:'#FF8FAB',nombre:'Rosa Principal'},{hex:'#80ED99',nombre:'Verde Menta'},{hex:'#FDFFB6',nombre:'Amarillo Pastel'},{hex:'#FFFFFF',nombre:'Blanco'}], referencia: '📖 Trolls, My Little Pony, Strawberry Shortcake.' }
-            ]},
-            sabiduria: { armonias: [
-                { tipo: 'monocromatica', nombre: 'Monocromática Púrpura', descripcion: 'El púrpura es el color histórico del conocimiento y la realeza. Una escala monocromática en violeta comunica profundidad intelectual.', colores: [{hex:'#E0AAFF',nombre:'Lila Claro'},{hex:'#9B5DE5',nombre:'Violeta Medio'},{hex:'#5A189A',nombre:'Púrpura Oscuro'},{hex:'#FAF0E6',nombre:'Pergamino'}], referencia: '📖 Dumbledore, Merlin, los magos de la narrativa clásica occidental.' },
-                { tipo: 'analogica', nombre: 'Análoga Fría Contemplativa', descripcion: 'Azul – violeta – índigo. Colores del espectro frío que inducen reflexión y concentración. Ideal para personajes que guían al lector a entender algo complejo.', colores: [{hex:'#4CC9F0',nombre:'Azul Cielo'},{hex:'#4895EF',nombre:'Azul Medio'},{hex:'#560BAD',nombre:'Índigo'},{hex:'#F8F7FF',nombre:'Blanco Frío'}], referencia: '📖 Profesores, científicos, personajes de sabiduría en literatura infantil educativa.' },
-                { tipo: 'triada', nombre: 'Tríada Clásica del Saber', descripcion: 'Dorado + azul profundo + marfil. Inspirada en manuscritos medievales. Comunica seriedad, herencia cultural y autoridad intelectual.', colores: [{hex:'#D4A017',nombre:'Dorado Antiguo'},{hex:'#1B2A4A',nombre:'Azul Noche'},{hex:'#F5F0E8',nombre:'Marfil'},{hex:'#8B0000',nombre:'Rojo Sello'}], referencia: '📖 Personajes académicos, archivistas, maestros en narrativas históricas.' }
-            ]},
-            esperanza: { armonias: [
-                { tipo: 'analogica', nombre: 'Análoga Verde-Amarilla', descripcion: 'Verde – amarillo-verde – amarillo. La naturaleza usa esta armonía para comunicar crecimiento y renacimiento. La paleta del amanecer.', colores: [{hex:'#06D6A0',nombre:'Verde Esperanza'},{hex:'#83E377',nombre:'Verde Claro'},{hex:'#B7E4C7',nombre:'Verde Suave'},{hex:'#FFD166',nombre:'Amarillo Luz'}], referencia: '📖 Bambi, El Principito, Heidi — la análoga verde es la armonía del crecimiento personal.' },
-                { tipo: 'complementaria', nombre: 'Complementaria Verde-Naranja', descripcion: 'Verde esperanzador + naranja energético. Perfecta para personajes que superan adversidades con optimismo.', colores: [{hex:'#2DC653',nombre:'Verde Vital'},{hex:'#FF6B35',nombre:'Naranja Acción'},{hex:'#004E98',nombre:'Azul Confianza'},{hex:'#FFFAEB',nombre:'Crema Luz'}], referencia: '📖 Wall-E, Ratatouille, personajes que transforman ambientes grises.' },
-                { tipo: 'monocromatica', nombre: 'Monocromática Verde Vital', descripcion: 'Escala del verde claro al verde intenso. El personaje ES la esperanza. Su paleta única le da identidad inmediata.', colores: [{hex:'#D8F3DC',nombre:'Verde Pálido'},{hex:'#52B788',nombre:'Verde Medio'},{hex:'#1B4332',nombre:'Verde Profundo'},{hex:'#FFFFFF',nombre:'Blanco'}], referencia: '📖 Personajes ecologistas, guardianes de la naturaleza en infografías ambientales.' }
-            ]},
-            misterio: { armonias: [
-                { tipo: 'complementaria', nombre: 'Complementaria Oscura Dramática', descripcion: 'Violeta oscuro + dorado. El contraste más teatral: la oscuridad iluminada por destellos de luz. Comunica secretos que esperan ser revelados.', colores: [{hex:'#2D1B69',nombre:'Índigo Oscuro'},{hex:'#F5A623',nombre:'Dorado Reveal'},{hex:'#1A0A2E',nombre:'Negro Violeta'},{hex:'#E8D5B7',nombre:'Pergamino'}], referencia: '📖 Batman, Sherlock Holmes, La Serie de Eventos Desafortunados.' },
-                { tipo: 'monocromatica', nombre: 'Monocromática Azul Noche', descripcion: 'Toda la historia en escala de azules profundos. Como una narrativa contada bajo la luz de la luna. Crea atmósfera densa y envolvente.', colores: [{hex:'#03045E',nombre:'Azul Abismo'},{hex:'#0077B6',nombre:'Azul Profundo'},{hex:'#48CAE4',nombre:'Azul Claro'},{hex:'#CDDAFD',nombre:'Azul Pálido'}], referencia: '📖 La Sirenita (escenas submarinas), personajes nocturnos y exploradores.' },
-                { tipo: 'triada', nombre: 'Tríada Oscura Fantástica', descripcion: 'Negro + violeta + turquesa. La paleta de lo sobrenatural. Cada color porta su significado: poder, magia, conocimiento prohibido.', colores: [{hex:'#10002B',nombre:'Negro Mágico'},{hex:'#7B2FBE',nombre:'Violeta Místico'},{hex:'#00F5FF',nombre:'Turquesa Místico'},{hex:'#E8E8E8',nombre:'Gris Luz'}], referencia: '📖 Doctor Strange, Hades, personajes entre lo visible y lo invisible.' }
-            ]},
-            humor: { armonias: [
-                { tipo: 'triada', nombre: 'Tríada Saturada Juguetona', descripcion: 'Amarillo + cian + magenta. La paleta más alegre y ruidosa. Alta saturación que comunica irreverencia y energía lúdica inmediata.', colores: [{hex:'#FFE600',nombre:'Amarillo Eléctrico'},{hex:'#00D4FF',nombre:'Cian Brillante'},{hex:'#FF0090',nombre:'Magenta Loco'},{hex:'#FFFFFF',nombre:'Blanco'}], referencia: '📖 Los Simpsons, SpongeBob, Minions — la saturación máxima es el código del humor universal.' },
-                { tipo: 'analogica', nombre: 'Análoga Cálida Exagerada', descripcion: 'Amarillo – naranja – rojo intenso. Todos cálidos, todos exagerados. Como una caricatura de emociones al máximo.', colores: [{hex:'#FFEE32',nombre:'Amarillo Grito'},{hex:'#F5A623',nombre:'Naranja Comedia'},{hex:'#EF3340',nombre:'Rojo Payaso'},{hex:'#004E98',nombre:'Azul Contraste'}], referencia: '📖 Garfield, Daffy Duck, personajes de slapstick visual.' },
-                { tipo: 'complementaria', nombre: 'Complementaria Cómica', descripcion: 'Amarillo limón + violeta. El par complementario más divertido: usado en los mejores cómics para denotar absurdo y sorpresa.', colores: [{hex:'#FFF200',nombre:'Amarillo Limón'},{hex:'#7B2D8B',nombre:'Violeta Cómico'},{hex:'#FF6B35',nombre:'Naranja Acento'},{hex:'#1A1A1A',nombre:'Negro Línea'}], referencia: '📖 Batman 1966, Looney Tunes, humor pop de los años 60-70.' }
-            ]},
-            drama: { armonias: [
-                { tipo: 'complementaria', nombre: 'Complementaria Roja Intensa', descripcion: 'Rojo sangre + verde oscuro. El contraste dramático por excelencia desde el Renacimiento. Tensión entre vida y amenaza.', colores: [{hex:'#9B0000',nombre:'Rojo Sangre'},{hex:'#1B5E20',nombre:'Verde Oscuro'},{hex:'#212121',nombre:'Negro Dramático'},{hex:'#EFEBE9',nombre:'Crema Frágil'}], referencia: '📖 Romeo y Julieta ilustrado, personajes trágicos de la narrativa clásica.' },
-                { tipo: 'monocromatica', nombre: 'Escala de Grises + Acento Rojo', descripcion: 'Toda la paleta en grises con un único color de acento rojo saturado. La historia en blanco y negro emocional.', colores: [{hex:'#F5F5F5',nombre:'Blanco Drama'},{hex:'#9E9E9E',nombre:'Gris Medio'},{hex:'#212121',nombre:'Negro Absoluto'},{hex:'#D32F2F',nombre:'Rojo Acento'}], referencia: '📖 Novela gráfica dramática, cómic noir, relatos de tensión.' },
-                { tipo: 'triada', nombre: 'Tríada Teatral Clásica', descripcion: 'Borgoña + azul acero + dorado. La paleta del teatro clásico. El borgoña es la pasión, el azul la melancolía, el dorado la gloria perdida.', colores: [{hex:'#6D1020',nombre:'Borgoña Pasión'},{hex:'#37474F',nombre:'Azul Acero'},{hex:'#C5A028',nombre:'Dorado Gloria'},{hex:'#FAFAFA',nombre:'Blanco Frío'}], referencia: '📖 Teatro griego ilustrado, Shakespeare gráfico, narrativa épica.' }
-            ]},
-            ciencia: { armonias: [
-                { tipo: 'monocromatica', nombre: 'Monocromática Azul Tecnológico', descripcion: 'El azul es el color de la confianza, precisión y tecnología. Una escala monocromática construye credibilidad científica y claridad.', colores: [{hex:'#E3F2FD',nombre:'Azul Dato'},{hex:'#42A5F5',nombre:'Azul Ciencia'},{hex:'#1565C0',nombre:'Azul Profundo'},{hex:'#0D47A1',nombre:'Azul Sistema'}], referencia: '📖 IBM, NASA, infografías del New York Times — el azul es el estándar de la comunicación de datos.' },
-                { tipo: 'complementaria', nombre: 'Complementaria Científica', descripcion: 'Azul eléctrico + naranja energético. El contraste de los mejores libros de ciencia: el azul explica, el naranja sorprende.', colores: [{hex:'#0277BD',nombre:'Azul Laboratorio'},{hex:'#FF6D00',nombre:'Naranja Descubrimiento'},{hex:'#ECEFF1',nombre:'Gris Claro'},{hex:'#263238',nombre:'Gris Oscuro'}], referencia: '📖 National Geographic Kids, Bill Nye, infografías educativas STEM.' },
-                { tipo: 'triada', nombre: 'Tríada Digital', descripcion: 'Cian + magenta + amarillo. Los tres primarios de la luz. La paleta que construye todo lo visible. Perfecta para personajes que explican el mundo.', colores: [{hex:'#00B4D8',nombre:'Cian Info'},{hex:'#EF476F',nombre:'Magenta Dato'},{hex:'#FFD166',nombre:'Amarillo Proceso'},{hex:'#06D6A0',nombre:'Verde Resultado'}], referencia: '📖 TED-Ed, Kurzgesagt — la tríada digital es el lenguaje visual de la ciencia popular.' }
-            ]},
-            naturaleza: { armonias: [
-                { tipo: 'analogica', nombre: 'Análoga Tierra-Bosque', descripcion: 'Verde – verde oliva – marrón tierra. La armonía de los ecosistemas. Transmite arraigo, crecimiento orgánico y conexión natural.', colores: [{hex:'#2D6A4F',nombre:'Verde Bosque'},{hex:'#74C69D',nombre:'Verde Claro'},{hex:'#8B5E3C',nombre:'Tierra'},{hex:'#F0EAD2',nombre:'Arena'}], referencia: '📖 Bambi, Ferngully, personajes guardianes de la naturaleza.' },
-                { tipo: 'complementaria', nombre: 'Complementaria Tierra-Cielo', descripcion: 'Marrón cálido + azul cielo. El horizonte mismo: la tierra bajo los pies y el cielo sobre la cabeza. El personaje entre dos mundos.', colores: [{hex:'#8B6914',nombre:'Marrón Tierra'},{hex:'#87CEEB',nombre:'Azul Cielo'},{hex:'#4CAF50',nombre:'Verde Vida'},{hex:'#FFF9C4',nombre:'Amarillo Sol'}], referencia: '📖 Paddington, personajes exploradores, narrativas de descubrimiento ambiental.' },
-                { tipo: 'triada', nombre: 'Tríada Ecosistema', descripcion: 'Verde + azul + tierra. Los tres elementos de todo ecosistema: vegetación, agua, suelo. La paleta más completa para personajes que habitan el mundo natural.', colores: [{hex:'#1B7A5A',nombre:'Verde Ecología'},{hex:'#1565C0',nombre:'Azul Agua'},{hex:'#795548',nombre:'Café Suelo'},{hex:'#FDD835',nombre:'Amarillo Solar'}], referencia: '📖 David Attenborough ilustrado, infografías de educación ambiental para niños.' }
-            ]}
-        };
-
-        let tonoActivo = null;
-        let armoniaActiva = null;
-
-        function seleccionarTono(btn) {
-            document.querySelectorAll('.tono-btn').forEach(b => {
-                b.style.background = 'transparent';
-                b.style.fontWeight = 'normal';
-                b.style.color = b.style.borderColor;
-            });
-            btn.style.background = btn.style.borderColor;
-            btn.style.color = '#fff';
-            btn.style.fontWeight = '700';
-            tonoActivo = btn.dataset.tono;
-            armoniaActiva = null;
-            mostrarArmonias(tonoActivo);
-            document.getElementById('paletaGenerada').style.display = 'none';
-        }
-
-        function mostrarArmonias(tono) {
-            const data = ARMONIAS_DATA[tono];
-            if (!data) return;
-            const container = document.getElementById('armoniaCards');
-            container.innerHTML = '';
-            data.armonias.forEach((armonia, i) => {
-                const card = document.createElement('div');
-                card.style.cssText = 'padding:1rem;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.2s;background:var(--surface);';
-                card.onmouseover = () => { if(armoniaActiva !== i) card.style.borderColor = 'var(--primary)'; };
-                card.onmouseout = () => { if(armoniaActiva !== i) card.style.borderColor = 'var(--border)'; };
-                card.onclick = () => seleccionarArmonia(armonia, i, card);
-                const swatches = armonia.colores.map(c =>
-                    '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:' + c.hex + ';border:2px solid rgba(255,255,255,0.3);margin-right:3px;vertical-align:middle;" title="' + c.nombre + '"></span>'
-                ).join('');
-                card.innerHTML = '<div style="margin-bottom:0.5rem;">' + swatches + '</div><div style="font-weight:600;font-size:0.85rem;margin-bottom:0.3rem;">' + armonia.nombre + '</div><div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">' + armonia.tipo + '</div>';
-                container.appendChild(card);
-            });
-            document.getElementById('armoniaSelector').style.display = 'block';
-        }
-
-        function seleccionarArmonia(armonia, idx, card) {
-            armoniaActiva = idx;
-            document.querySelectorAll('#armoniaCards > div').forEach(c => c.style.borderColor = 'var(--border)');
-            card.style.borderColor = 'var(--primary)';
-            card.style.background = 'rgba(var(--primary-rgb, 108,92,231),0.06)';
-            const swatchContainer = document.getElementById('paletaSwatches');
-            swatchContainer.innerHTML = armonia.colores.map(c =>
-                '<div style="text-align:center;"><div style="width:52px;height:52px;border-radius:10px;background:' + c.hex + ';border:2px solid rgba(255,255,255,0.2);margin:0 auto 4px;box-shadow:0 2px 8px rgba(0,0,0,0.2);"></div><div style="font-size:0.7rem;color:var(--text-muted);max-width:52px;">' + c.nombre + '</div><div style="font-size:0.65rem;color:var(--text-faint);">' + c.hex + '</div></div>'
-            ).join('');
-            document.getElementById('paletaDescripcion').innerHTML = '<strong>' + armonia.nombre + '</strong> — ' + armonia.descripcion;
-            document.getElementById('referenciaHistorica').textContent = armonia.referencia;
-            document.getElementById('paletaGenerada').style.display = 'block';
-            selectedColorsList = armonia.colores.map(c => c.nombre);
-            document.getElementById('selectedColors').textContent = selectedColorsList.join(', ');
-            const cont = document.getElementById('colorSwatchesActivos');
-            if (cont) cont.innerHTML = armonia.colores.map(c =>
-                '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:20px;background:var(--surface-2);border:1px solid var(--border);font-size:0.75rem;"><span style="width:12px;height:12px;border-radius:50%;background:' + c.hex + ';display:inline-block;"></span>' + c.nombre + '</span>'
-            ).join('');
-        }
-
-        function aceptarPaleta() {
-            document.getElementById('paletaGenerada').style.display = 'none';
-            document.getElementById('armoniaSelector').style.display = 'none';
-        }
-
-        function resetPaleta() {
-            document.getElementById('paletaGenerada').style.display = 'none';
-            armoniaActiva = null;
-            document.querySelectorAll('#armoniaCards > div').forEach(c => { c.style.borderColor = 'var(--border)'; c.style.background = 'var(--surface)'; });
-        }
-        // ===== FIN ARMONÍAS CROMÁTICAS =====
 
         function submitForm() {
             document.getElementById('successModal').classList.add('show');
@@ -1429,335 +1102,363 @@
         document.getElementById('imageCreditInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') addImageCredit();
         });
-    
-        // ===== GENERAR PROMPT INFOGRAFÍA =====
-        function generarPromptInfografia() {
-            const get = id => { const el = document.getElementById(id); return el ? (el.value || el.textContent || '') : ''; };
-            const tags = sel => { const els = document.querySelectorAll(sel + '.selected'); return Array.from(els).map(e => e.dataset.value || e.textContent.trim()).join(', ') || 'No definido'; };
 
-            const nombre = get('nombrePersonaje') || 'nombre del personaje';
-            const titulo = get('tituloInfografia') || 'título de la infografía';
-            const intro = get('introduccionInfografia') || '';
-            const tema = get('temaInfografia') || '';
-            const mensaje = get('mensajeCentral') || '';
-            const publico = get('publicoObjetivo') || '';
-            const descripcion = get('descripcionPersonaje') || '';
-            const meta = get('metaPrincipal') || '';
-            const obstaculo = get('obstaculoCentral') || '';
-            const frase = get('fraseIconica') || '';
-            const secuencia = get('secuenciaAcciones') || '';
-            const objetos = get('objetosIconicos') || '';
-            const voz = get('vozCaracteristica') || '';
-            const estilo = tags('#step2 .attribute-tags:nth-child(1) .attribute-tag');
-            const colores = get('selectedColors') || selectedColorsList.join(', ');
-            const tipoNar = get('tipoNarracion') || '';
-            const autor = get('autorNombre') || '';
+        // ══════════════════════════════════════════════════════
+        //  PERSONAJES SECUNDARIOS
+        // ══════════════════════════════════════════════════════
+        let secCharCount = 0;
+        const MAX_SEC_CHARS = 4;
+        const ROLES_SEC = ['Aliado','Antagonista','Mentor','Compañero','Contrapunto','Figura cómica','Guía secundario'];
 
-            const prompt = `Actúa como diseñador gráfico especialista en infografías narrativas educativas.
-
-DATOS DEL PROYECTO:
-• Título de la infografía: "${titulo}"
-• Personaje narrativo: ${nombre}
-• Tema informativo: ${tema}
-• Público objetivo: ${publico}
-• Tipo de narración: ${tipoNar}
-• Autor/Estudiante: ${autor}
-
-INTRODUCCIÓN (texto que aparecerá en la infografía):
-"${intro}"
-
-MENSAJE CENTRAL:
-"${mensaje}"
-
-DESCRIPCIÓN DEL PERSONAJE:
-"${descripcion}"
-
-FUNCIÓN NARRATIVA:
-• Meta del personaje: ${meta}
-• Obstáculo central: ${obstaculo}
-• Frase icónica: "${frase}"
-• Secuencia de acciones: ${secuencia}
-• Objetos/accesorios icónicos: ${objetos}
-• Voz/expresión: ${voz}
-
-IDENTIDAD VISUAL:
-• Paleta de colores: ${colores}
-• Estilo gráfico: ${estilo}
-
-TAREA:
-Genera la estructura completa de la infografía con los siguientes bloques:
-
-1. ENCABEZADO: Título principal, subtítulo y presentación breve del personaje guía.
-2. INTRODUCCIÓN: Párrafo de apertura (usa el texto de introducción como base).
-3. BLOQUE CENTRAL (3-5 secciones): Divide el tema "${tema}" en secciones informativas donde ${nombre} aparezca como guía. Para cada sección indica: título del bloque, texto informativo (50-80 palabras), tipo de elemento visual sugerido (icono, gráfico, ilustración) y posición del personaje.
-4. DATOS CLAVE: 3-5 cifras o hechos destacados en formato visual (íconos + número + descripción breve).
-5. LÍNEA DE TIEMPO o PROCESO (si aplica): Pasos o etapas del tema con ${nombre} señalando cada uno.
-6. CONCLUSIÓN / LLAMADA A LA ACCIÓN: Mensaje de cierre con la frase icónica del personaje: "${frase}"
-7. TIPOGRAFÍA SUGERIDA: Fuente para títulos, cuerpo de texto y datos. Justifica cada elección.
-8. PALETA CROMÁTICA NARRATIVA: Explica cómo usar los colores (${colores}) en cada bloque de la infografía.
-9. ICONOGRAFÍA: Estilo y familia de íconos recomendados coherentes con ${estilo}.
-10. NOTAS DE COMPOSICIÓN: Proporción de columnas, jerarquía visual y flujo de lectura.
-
-Entrega el resultado como un documento estructurado listo para ser usado como brief de diseño.`;
-
-            document.getElementById('promptInfografiaTexto').value = prompt;
-            document.getElementById('modalPromptInfografia').style.display = 'block';
+        function agregarPersonajeSecundario() {
+            if (document.querySelectorAll('.sec-char-card').length >= MAX_SEC_CHARS) {
+                alert('Máximo ' + MAX_SEC_CHARS + ' personajes secundarios permitidos.');
+                return;
+            }
+            document.getElementById('secEmptyMsg') && document.getElementById('secEmptyMsg').remove();
+            secCharCount++;
+            const idx = secCharCount;
+            const protNombre = document.getElementById('nombrePersonaje')?.value || 'el protagonista';
+            const card = document.createElement('div');
+            card.className = 'sec-char-card';
+            card.dataset.idx = idx;
+            card.innerHTML =
+                '<div class="sec-char-card-header">' +
+                    '<span class="sec-char-badge"><i class="fas fa-user-friends"></i> Personaje Secundario #' + idx + '</span>' +
+                    '<button type="button" class="sec-char-remove" onclick="eliminarSecChar(this)" title="Eliminar"><i class="fas fa-trash"></i></button>' +
+                '</div>' +
+                '<div class="sec-char-grid">' +
+                    '<div><label class="sec-char-label">Nombre del personaje *</label><input type="text" class="sec-char-input sec-nombre" placeholder="Ej: Luna la Sabia"></div>' +
+                    '<div><label class="sec-char-label">Tipo / especie</label><input type="text" class="sec-char-input sec-tipo" placeholder="Ej: Búho mágico"></div>' +
+                    '<div><label class="sec-char-label">Edad aproximada</label><input type="text" class="sec-char-input sec-edad" placeholder="Ej: 12 años"></div>' +
+                    '<div><label class="sec-char-label">Color / paleta principal</label><input type="text" class="sec-char-input sec-color" placeholder="Ej: Azul añil y dorado"></div>' +
+                '</div>' +
+                '<div style="margin-top:0.75rem;">' +
+                    '<label class="sec-char-label">Rol en la narrativa</label>' +
+                    '<div class="sec-char-rol-tags">' +
+                        ROLES_SEC.map(function(r){ return '<span class="sec-rol-tag" onclick="toggleSecRol(this)">' + r + '</span>'; }).join('') +
+                    '</div>' +
+                '</div>' +
+                '<div style="margin-top:0.75rem;"><label class="sec-char-label">Descripción y relación con el personaje principal</label>' +
+                    '<textarea class="sec-char-textarea sec-desc" placeholder="Ej: Es el consejero de ' + protNombre + '. Aparece cuando el protagonista necesita ayuda para interpretar los datos más complejos..."></textarea></div>' +
+                '<div style="margin-top:0.75rem;"><label class="sec-char-label">Características físicas distintivas</label>' +
+                    '<textarea class="sec-char-textarea sec-fisico" style="min-height:60px;" placeholder="Ej: Plumas azules con puntas doradas, ojos grandes, siempre lleva gafas redondas..."></textarea></div>' +
+                '<div style="margin-top:0.75rem;"><label class="sec-char-label">Función en la infografía</label>' +
+                    '<input type="text" class="sec-char-input sec-funcion" placeholder="Ej: Introduce los datos estadísticos en el bloque 4"></div>';
+            document.getElementById('secCharList').appendChild(card);
+            if (document.querySelectorAll('.sec-char-card').length >= MAX_SEC_CHARS) {
+                document.getElementById('btnAddSecChar').style.display = 'none';
+            }
         }
 
-        function copiarPrompt() {
-            const ta = document.getElementById('promptInfografiaTexto');
-            ta.select();
-            document.execCommand('copy');
-            const btn = event.target.closest('button');
-            const orig = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
-            setTimeout(() => btn.innerHTML = orig, 2000);
+        function eliminarSecChar(btn) {
+            btn.closest('.sec-char-card').remove();
+            document.getElementById('btnAddSecChar').style.display = '';
+            if (document.querySelectorAll('.sec-char-card').length === 0) {
+                const msg = document.createElement('div');
+                msg.className = 'empty-sec-msg'; msg.id = 'secEmptyMsg';
+                msg.innerHTML = '<i class="fas fa-user-plus"></i>Aún no has agregado personajes secundarios.<br>Puedes agregar hasta 4 personajes de apoyo narrativo.';
+                document.getElementById('secCharList').prepend(msg);
+            }
         }
 
-        // ===== GENERAR INFORME PDF =====
-        function generarInformePDF() {
-            const get = id => { const el = document.getElementById(id); return el ? (el.value || el.textContent || '') : ''; };
-            const tags = sel => { const els = document.querySelectorAll(sel); return Array.from(els).filter(e=>e.classList.contains('selected')).map(e=>e.dataset.value||e.textContent.trim()).join(', ') || '—'; };
-
-            const nombres = get('nombres');
-            const apellidos = get('apellidos');
-            const emailEst = get('email');
-            const codigo = get('codigo');
-            const nombreP = get('nombrePersonaje');
-            const edadP = get('edadPersonaje');
-            const tituloInf = get('tituloInfografia') || '—';
-            const introInf = get('introduccionInfografia') || '—';
-            const colores = get('selectedColors') || selectedColorsList.join(', ');
-            const estilo = tags('#step2 .attribute-tags .attribute-tag');
-            const expresion = get('caracteristicasFisicas');
-            const descripcion = get('descripcionPersonaje');
-            const meta = get('metaPrincipal');
-            const obstaculo = get('obstaculoCentral');
-            const miedo = get('miedoDebilidad');
-            const frase = get('fraseIconica');
-            const hecho = get('hechoDesencadenante');
-            const secuencia = get('secuenciaAcciones');
-            const desenlace = get('desenlace');
-            const logros = get('logrosFracasos');
-            const objetos = get('objetosIconicos');
-            const gustos = get('gustosManias');
-            const voz = get('vozCaracteristica');
-            const gesto = get('gestualidadMovimiento');
-            const publico = get('publicoObjetivo');
-            const tema = get('temaInfografia');
-            const mensaje = get('mensajeCentral');
-            const tipoNar = get('tipoNarracion');
-            const autor = get('autorNombre');
-            const institucion = get('autorInstitucion');
-            const contacto = get('autorContacto');
-            const version = get('versionObra');
-            const copyright = get('copyrightNotes');
-            const fuentes = Array.from(document.querySelectorAll('#sourceList li')).map(li => li.textContent.replace('✕','').trim()).join('<br>') || '—';
-            const creditos = Array.from(document.querySelectorAll('#imageCreditList li')).map(li => li.textContent.replace('✕','').trim()).join('<br>') || '—';
-            const fecha = new Date().toLocaleDateString('es-PE', {day:'2-digit',month:'long',year:'numeric'});
-
-            const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
-<title>Informe — ${nombreP}</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Inter',sans-serif; color:#1a1a2e; background:#fff; font-size:11pt; }
-  .page { max-width:800px; margin:0 auto; padding:40px 48px; }
-
-  /* HEADER */
-  .header { display:flex; align-items:center; gap:20px; padding-bottom:20px; border-bottom:3px solid #e94560; margin-bottom:24px; }
-  .logo-circle { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,#e94560,#0f3460); display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; font-weight:700; flex-shrink:0; }
-  .header-info h1 { font-size:16pt; font-weight:700; color:#0f3460; }
-  .header-info p { font-size:9pt; color:#666; margin-top:2px; }
-  .header-badge { margin-left:auto; background:#0f3460; color:#fff; padding:6px 14px; border-radius:20px; font-size:8.5pt; font-weight:600; white-space:nowrap; }
-
-  /* CURSO BAR */
-  .curso-bar { background:#f8f9fa; border:1px solid #e0e0e0; border-radius:8px; padding:10px 16px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:16px; font-size:9pt; color:#444; }
-  .curso-bar span { display:flex; align-items:center; gap:6px; }
-  .curso-bar strong { color:#0f3460; }
-
-  /* TÍTULO INFOGRAFÍA */
-  .titulo-infografia { background:linear-gradient(135deg,#0f3460 0%,#e94560 100%); color:#fff; border-radius:10px; padding:16px 20px; margin-bottom:24px; text-align:center; }
-  .titulo-infografia h2 { font-size:14pt; font-weight:700; margin-bottom:4px; }
-  .titulo-infografia p { font-size:9pt; opacity:0.85; font-style:italic; }
-
-  /* SECTIONS */
-  .section { margin-bottom:20px; border:1px solid #e8e8e8; border-radius:10px; overflow:hidden; }
-  .section-title { background:#0f3460; color:#fff; padding:8px 16px; font-size:9.5pt; font-weight:600; display:flex; align-items:center; gap:8px; }
-  .section-title .dot { width:8px; height:8px; border-radius:50%; background:#e94560; }
-  .section-body { padding:14px 16px; }
-  .field-row { display:grid; grid-template-columns:160px 1fr; gap:8px; padding:5px 0; border-bottom:1px solid #f0f0f0; font-size:9.5pt; }
-  .field-row:last-child { border-bottom:none; }
-  .field-label { color:#666; font-weight:600; font-size:8.5pt; text-transform:uppercase; letter-spacing:0.04em; }
-  .field-value { color:#1a1a2e; }
-  .intro-box { background:#f8f4ff; border-left:4px solid #5f27cd; padding:12px 16px; border-radius:0 8px 8px 0; font-size:9.5pt; color:#333; line-height:1.6; font-style:italic; }
-  .color-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .color-chip { padding:2px 10px; border-radius:12px; font-size:8pt; font-weight:600; background:#e94560; color:#fff; }
-
-  /* FUENTES */
-  .sources-list { font-size:9pt; color:#333; line-height:1.8; }
-
-  /* FIRMA */
-  .firma { margin-top:28px; padding-top:16px; border-top:2px solid #e94560; display:flex; justify-content:space-between; align-items:flex-end; }
-  .firma-left { font-size:9pt; color:#666; }
-  .firma-right { font-size:8pt; color:#999; text-align:right; }
-
-  @media print {
-    body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .no-print { display:none !important; }
-    .page { padding:20px 28px; }
-  }
-</style></head><body>
-<div class="page">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="logo-circle">IDC</div>
-    <div class="header-info">
-      <h1>Instituto de Diseño y Comunicación</h1>
-      <p>Instituto de Educación Superior Público — Lima, Perú</p>
-    </div>
-    <div class="header-badge">Informe Académico</div>
-  </div>
-
-  <!-- BARRA DE CURSO -->
-  <div class="curso-bar">
-    <span>📚 <strong>Curso:</strong> Proyecto Ilustrador 2026</span>
-    <span>👨‍🏫 <strong>Docente:</strong> M. Quiroz</span>
-    <span>✉️ <strong>mquiroz@idc.edu.pe</strong></span>
-    <span>📅 <strong>Fecha:</strong> ${fecha}</span>
-  </div>
-
-  <!-- TÍTULO DE LA INFOGRAFÍA -->
-  <div class="titulo-infografia">
-    <h2>${tituloInf}</h2>
-    <p>Personaje narrativo: ${nombreP || '—'}</p>
-  </div>
-
-  <!-- INTRODUCCIÓN -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Introducción de la Infografía</div>
-    <div class="section-body">
-      <div class="intro-box">${introInf}</div>
-    </div>
-  </div>
-
-  <!-- DATOS DEL ESTUDIANTE -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Datos del Estudiante</div>
-    <div class="section-body">
-      <div class="field-row"><span class="field-label">Apellidos y Nombres</span><span class="field-value">${apellidos} ${nombres}</span></div>
-      <div class="field-row"><span class="field-label">Correo electrónico</span><span class="field-value">${emailEst}</span></div>
-      <div class="field-row"><span class="field-label">Código</span><span class="field-value">${codigo || '—'}</span></div>
-    </div>
-  </div>
-
-  <!-- IDENTIDAD DEL PERSONAJE -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Identidad Visual del Personaje</div>
-    <div class="section-body">
-      <div class="field-row"><span class="field-label">Nombre</span><span class="field-value">${nombreP}</span></div>
-      <div class="field-row"><span class="field-label">Edad/Etapa</span><span class="field-value">${edadP || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Estilo gráfico</span><span class="field-value">${estilo || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Paleta cromática</span><span class="field-value"><div class="color-chips">${(colores||'').split(',').map(c=>'<span class="color-chip">'+c.trim()+'</span>').join('')}</div></span></div>
-      <div class="field-row"><span class="field-label">Caract. físicas</span><span class="field-value">${expresion || '—'}</span></div>
-    </div>
-  </div>
-
-  <!-- DESCRIPCIÓN NARRATIVA -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Descripción Narrativa Multidimensional</div>
-    <div class="section-body">
-      <div class="intro-box" style="background:#f0f9ff;border-left-color:#0abde3;">${descripcion || '—'}</div>
-    </div>
-  </div>
-
-  <!-- ACCIÓN Y CONFLICTO -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Acción, Conflicto y Función Narrativa (Paso 3.6)</div>
-    <div class="section-body">
-      <div class="field-row"><span class="field-label">Meta principal</span><span class="field-value">${meta || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Obstáculo central</span><span class="field-value">${obstaculo || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Miedo/Debilidad</span><span class="field-value">${miedo || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Frase icónica</span><span class="field-value"><em>"${frase || '—'}"</em></span></div>
-      <div class="field-row"><span class="field-label">Hecho desencadenante</span><span class="field-value">${hecho || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Secuencia de acciones</span><span class="field-value">${secuencia || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Desenlace</span><span class="field-value">${desenlace || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Logros/Fracasos</span><span class="field-value">${logros || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Objetos icónicos</span><span class="field-value">${objetos || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Gustos/Manías</span><span class="field-value">${gustos || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Voz/Expresión</span><span class="field-value">${voz || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Gestualidad</span><span class="field-value">${gesto || '—'}</span></div>
-    </div>
-  </div>
-
-  <!-- FUNCIÓN PEDAGÓGICA -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Función Pedagógica en la Infografía</div>
-    <div class="section-body">
-      <div class="field-row"><span class="field-label">Título infografía</span><span class="field-value"><strong>${tituloInf}</strong></span></div>
-      <div class="field-row"><span class="field-label">Tema que narra</span><span class="field-value">${tema || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Mensaje central</span><span class="field-value">${mensaje || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Público objetivo</span><span class="field-value">${publico || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Tipo de narración</span><span class="field-value">${tipoNar || '—'}</span></div>
-    </div>
-  </div>
-
-  <!-- CRÉDITOS -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Crédito de Autoría y Versión</div>
-    <div class="section-body">
-      <div class="field-row"><span class="field-label">Autor</span><span class="field-value">${autor || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Institución/Curso</span><span class="field-value">${institucion || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Contacto</span><span class="field-value">${contacto || '—'}</span></div>
-      <div class="field-row"><span class="field-label">Versión</span><span class="field-value">${version || '—'}</span></div>
-    </div>
-  </div>
-
-  <!-- FUENTES -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Fuentes de Información</div>
-    <div class="section-body">
-      <div class="sources-list">${fuentes}</div>
-    </div>
-  </div>
-
-  <!-- CRÉDITOS IMÁGENES -->
-  <div class="section">
-    <div class="section-title"><span class="dot"></span> Créditos de Imágenes y Derechos de Autor</div>
-    <div class="section-body">
-      <div class="sources-list">${creditos}</div>
-      ${copyright ? '<div style="margin-top:8px;padding:8px 12px;background:#fff8e1;border-radius:6px;font-size:9pt;color:#666;">'+copyright+'</div>' : ''}
-    </div>
-  </div>
-
-  <!-- FIRMA -->
-  <div class="firma">
-    <div class="firma-left">
-      <strong>Entregado a:</strong> Mg. Mario Quiroz<br>
-      Proyecto Ilustrador 2026 — IDC<br>
-      mquiroz@idc.edu.pe
-    </div>
-    <div class="firma-right">
-      Generado: ${fecha}<br>
-      Instituto de Diseño y Comunicación<br>
-      Lima, Perú
-    </div>
-  </div>
-
-  <div class="no-print" style="text-align:center;margin-top:2rem;">
-    <button onclick="window.print()" style="padding:0.8rem 2rem;background:#e94560;color:#fff;border:none;border-radius:10px;font-size:1rem;cursor:pointer;font-weight:600;">
-      🖨️ Imprimir / Guardar como PDF
-    </button>
-  </div>
-
-</div></body></html>`;
-
-            const win = window.open('', '_blank');
-            win.document.write(html);
-            win.document.close();
+        function toggleSecRol(el) {
+            el.closest('.sec-char-rol-tags').querySelectorAll('.sec-rol-tag').forEach(function(t){ t.classList.remove('selected'); });
+            el.classList.add('selected');
         }
-        // ===== FIN PDF =====
+
+        function obtenerPersonajesSecundarios() {
+            return Array.from(document.querySelectorAll('.sec-char-card')).map(function(card, i) {
+                return {
+                    num:     i + 1,
+                    nombre:  card.querySelector('.sec-nombre') ? card.querySelector('.sec-nombre').value.trim() : 'Sin nombre',
+                    tipo:    card.querySelector('.sec-tipo')   ? card.querySelector('.sec-tipo').value.trim()   : 'No especificado',
+                    edad:    card.querySelector('.sec-edad')   ? card.querySelector('.sec-edad').value.trim()   : 'No especificada',
+                    color:   card.querySelector('.sec-color')  ? card.querySelector('.sec-color').value.trim()  : 'No especificado',
+                    rol:     card.querySelector('.sec-rol-tag.selected') ? card.querySelector('.sec-rol-tag.selected').textContent.trim() : 'Sin rol asignado',
+                    desc:    card.querySelector('.sec-desc')   ? card.querySelector('.sec-desc').value.trim()   : 'No descrita',
+                    fisico:  card.querySelector('.sec-fisico') ? card.querySelector('.sec-fisico').value.trim() : 'No descrito',
+                    funcion: card.querySelector('.sec-funcion')? card.querySelector('.sec-funcion').value.trim(): 'No especificada',
+                };
+            });
+        }
+
+        // ══════════════════════════════════════════════════════
+        //  GENERADOR DE PROMPT PARA INFOGRAFÍA
+        // ══════════════════════════════════════════════════════
+        function recopilarDatosFormulario() {
+            var g = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            var nombres     = g('nombres');
+            var apellidos   = g('apellidos');
+            var email       = g('email');
+            var codigo      = g('codigo');
+            var personaje   = g('nombrePersonaje') || 'Sin nombre';
+            var edad        = g('edadPersonaje')   || 'No especificada';
+            var descripcion = g('descripcionPersonaje') || 'No proporcionada';
+            var copyright   = g('copyrightNotes')  || 'No especificado';
+            var caracteristicas = g('caracteristicasFisicas') || '';
+
+            var expresionEl = document.getElementById('expresionRange');
+            var expresionVal = expresionEl ? parseInt(expresionEl.value) : 3;
+            var expresiones  = ['Triste (1)', 'Serio (2)', 'Neutro (3)', 'Alegre (4)', 'Extático (5)'];
+            var expresion    = expresiones[expresionVal - 1] || 'Neutro';
+
+            var tipoTags  = document.querySelectorAll('#step1 .attribute-tag.selected');
+            var estiloTags= document.querySelectorAll('#step2 .attribute-tag.selected');
+            var tipo   = Array.from(tipoTags).map(function(t){ return t.dataset.value || t.textContent.trim(); }).filter(Boolean);
+            var estilo = Array.from(estiloTags).map(function(t){ return t.dataset.value || t.textContent.trim(); }).filter(Boolean);
+            var colores = selectedColorsList.length ? selectedColorsList : ['No seleccionados'];
+            var secundarios = obtenerPersonajesSecundarios();
+
+            return { nombres:nombres, apellidos:apellidos, email:email, codigo:codigo,
+                     personaje:personaje, edad:edad, descripcion:descripcion, copyright:copyright,
+                     caracteristicas:caracteristicas, expresion:expresion,
+                     tipo:tipo, estilo:estilo, colores:colores,
+                     fuentes:[].concat(sources), creditos:[].concat(imageCredits), secundarios:secundarios };
+        }
+
+        function construirUnidades(d) {
+            var tipoStr   = d.tipo.length   ? d.tipo.join(' / ')   : 'Personaje infantil';
+            var estiloStr = d.estilo.length ? d.estilo.join(' / ') : 'estilo libre';
+            var colorStr  = d.colores.join(', ');
+            var fuentesStr = d.fuentes.length ? d.fuentes.map(function(f,i){ return '['+(i+1)+'] '+f; }).join('\n') : 'No registradas';
+
+            var secBloquePrompt = '';
+            var secBloqueImg = '';
+            if (d.secundarios && d.secundarios.length > 0) {
+                secBloquePrompt = d.secundarios.map(function(s){
+                    return '\n📌 PERSONAJE SECUNDARIO #'+s.num+': "'+s.nombre+'"\n• Tipo/especie: '+s.tipo+'\n• Edad: '+s.edad+'\n• Paleta: '+s.color+'\n• Rol narrativo: '+s.rol+'\n• Relación con protagonista: '+s.desc+'\n• Físico: '+s.fisico+'\n• Función en infografía: '+s.funcion;
+                }).join('\n');
+                secBloqueImg = 'Row horizontal de '+d.secundarios.length+' mini-cards con ilustración (busto), nombre en bold pequeño y badge de color por rol. Paletas: '+d.secundarios.map(function(s){ return s.color||'por definir'; }).join(' / ')+'. Estilo visual coherente con "'+d.personaje+'".';
+            } else {
+                secBloquePrompt = '• No se registraron personajes secundarios. Considera agregar al menos 1 aliado o contrapunto que enriquezca la narrativa.';
+                secBloqueImg = 'Espacio reservado con 2-3 siluetas con interrogante que inviten al lector a descubrir personajes de apoyo.';
+            }
+
+            return [
+                {
+                    titulo: 'ENCABEZADO Y PRESENTACIÓN DEL PERSONAJE',
+                    tipo: 'Bloque superior — Título + Subtítulo',
+                    prompt: 'Crea el bloque de encabezado para la infografía narrativa de "'+d.personaje+'".\n• Título principal: "'+d.personaje+'" (tipografía display, impactante)\n• Subtítulo: "'+tipoStr+'" — '+d.expresion.split(' ')[0].toLowerCase()+' / '+estiloStr+'\n• Paleta dominante: '+colorStr+'\n• Autor: '+((d.nombres+' '+d.apellidos).trim() || 'Estudiante')+'\nOcupa aprox. 15% del alto total. Comunica la identidad visual en 3 segundos.',
+                    imagen: 'Ilustración principal del personaje en pose dinámica (3/4 vista), fondo transparente. El personaje ocupa el margen derecho como elemento ancla. Estilo: '+estiloStr+'. Expresión: '+d.expresion+'.'
+                },
+                {
+                    titulo: 'ELENCO NARRATIVO — PERSONAJES SECUNDARIOS',
+                    tipo: 'Bloque de galería — Cards de personajes de apoyo',
+                    prompt: 'Diseña el bloque de elenco narrativo para la infografía de "'+d.personaje+'".\n'+secBloquePrompt+'\n\nCada personaje secundario: tarjeta visual compacta con mini-ilustración, nombre, rol y función. Jerarquía visual menor al protagonista (tamaño 60-70%).',
+                    imagen: secBloqueImg
+                },
+                {
+                    titulo: 'IDENTIDAD VISUAL — DIMENSIÓN FÍSICA',
+                    tipo: 'Bloque de características — Lista visual con íconos',
+                    prompt: 'Genera el bloque de identidad visual del personaje "'+d.personaje+'":\n• Tipo: '+tipoStr+'\n• Paleta exacta: '+colorStr+'\n• Estilo gráfico: '+estiloStr+'\n• Expresión dominante: '+d.expresion+'\n• Edad: '+d.edad+'\n• Características físicas: '+d.caracteristicas+'\nCada característica: ítem con ícono, etiqueta y valor. Acentos cromáticos en paleta '+colorStr+'.',
+                    imagen: 'Hoja de modelo (model sheet) simplificada con el personaje en 3 poses: frontal, perfil y 3/4. Cada pose etiquetada. Alternativamente: close-up del rostro mostrando "'+d.expresion+'" con líneas guía de proporciones.'
+                },
+                {
+                    titulo: 'HISTORIA Y NARRATIVA',
+                    tipo: 'Bloque de texto — Párrafo narrativo + línea de tiempo',
+                    prompt: 'Construye el bloque narrativo basado en:\n\n"'+d.descripcion+'"\n\nEstructura en 3 micro-secciones:\n1. ORIGEN — ¿De dónde viene? ¿Cómo nació?\n2. MOTIVACIÓN — ¿Qué lo impulsa? ¿Cuál es su misión?\n3. IMPACTO — ¿Qué transmite al lector infantil?\nMáximo 120 palabras por sección. Lenguaje accesible para público de '+d.edad+'.',
+                    imagen: 'Viñeta narrativa tipo comic strip (3 paneles horizontales) ilustrando origen, aventura y rol del personaje. Fondo simple con paleta '+colorStr+'. Alternativamente: ilustración de escena de contexto donde el personaje interactúa con su entorno narrativo.'
+                },
+                {
+                    titulo: 'DIMENSIONES NARRATIVAS (6 EJES)',
+                    tipo: 'Bloque de análisis — Diagrama radial o tarjetas hexagonales',
+                    prompt: 'Diseña el bloque de las 6 dimensiones para "'+d.personaje+'":\n🔵 FÍSICA: Basada en paleta '+colorStr+' y estilo '+estiloStr+'\n🟡 TEMPORAL: Época y tendencias de diseño aplicadas\n🔴 EMOCIONAL: Rasgos derivados de: "'+d.descripcion.substring(0,100)+'..."\n🟢 SOCIAL: Relaciones con el elenco (incluye: '+( d.secundarios.length ? d.secundarios.map(function(s){return s.nombre;}).join(', ') : 'sin secundarios registrados')+' )\n🟣 ICÓNICA: Gestos, objetos, frases memorables\n🟠 FUNCIONAL: Cómo guía al lector\nCada dimensión: máximo 25 palabras.',
+                    imagen: 'Diagrama radial (spider chart) con 6 ejes usando paleta '+colorStr+'. Cada eje con ícono representativo. Área coloreada con transparencia. Alternativa: 6 tarjetas hexagonales en honeycomb pattern.'
+                },
+                {
+                    titulo: 'PALETA CROMÁTICA Y ESTILO VISUAL',
+                    tipo: 'Bloque técnico — Swatches + guía de estilo',
+                    prompt: 'Genera el bloque de identidad cromática para "'+d.personaje+'":\n• Colores: '+colorStr+'\n• Para cada color: nombre, HEX propuesto, temperatura emocional y uso en la infografía\n• Estilo de referencia: '+estiloStr+'\n• Psicología del color para público infantil de '+d.edad+'\n• Recomendación tipográfica compatible con '+estiloStr,
+                    imagen: 'Panel de swatches circulares mostrando cada color con nombre y HEX. Debajo: "'+d.personaje+'" en versión monocromática vs. a color para evidenciar el poder cromático. Fondo neutro blanco.'
+                },
+                {
+                    titulo: 'ANÁLISIS DE REFERENCIAS VISUALES',
+                    tipo: 'Bloque comparativo — Grid de referencias anotadas',
+                    prompt: 'Desarrolla el bloque comparativo de referencias para "'+d.personaje+'":\n• Estilo elegido: '+estiloStr+'\n• Para cada referencia (Garfield, Mafalda, Pantera Rosa, Simpson):\n  1. Elemento gráfico tomado como inspiración\n  2. Cómo se adapta para "'+d.personaje+'"\n  3. Qué NO se toma (diferenciación)\n• Conclusión 2 líneas: "Mi personaje se distingue porque..."',
+                    imagen: 'Grid 2x2 con thumbnails de cada referencia. Sobre cada imagen, callouts indicando el elemento específico que inspiró el diseño. Al lado, silueta de "'+d.personaje+'" con flechas señalando los elementos derivados.'
+                },
+                {
+                    titulo: 'FUENTES BIBLIOGRÁFICAS Y CRÉDITOS',
+                    tipo: 'Bloque de cierre — Referencias APA + créditos de imágenes',
+                    prompt: 'Organiza el bloque de fuentes y créditos:\n\n📚 FUENTES (APA simplificado):\n'+fuentesStr+'\n\n🖼️ CRÉDITOS DE IMÁGENES:\n'+(d.creditos.length ? d.creditos.map(function(c,i){ return '['+(i+1)+'] '+c; }).join('\n') : 'No registrados')+'\n\n⚖️ AUTORÍA:\n'+d.copyright+'\n\nUbicación: pie de infografía, tipografía 7-8pt, separadores visuales entre secciones.',
+                    imagen: 'Pie de infografía con ícono de libro (bibliografía) y cámara (créditos fotográficos). Línea separadora en '+( d.colores[0]||'color de acento')+'. QR opcional. Tipografía gris claro sobre fondo oscuro.'
+                }
+            ];
+        }
+
+        function construirPromptCompleto(d, unidades) {
+            var nombreCompleto = (d.nombres+' '+d.apellidos).trim() || 'Estudiante';
+            var prompt = '════════════════════════════════════════════════════\n';
+            prompt += 'PROMPT COMPLETO PARA DISEÑO DE INFOGRAFÍA NARRATIVA\n';
+            prompt += 'Generado por: Formulario IDC — Proyecto Ilustrador 2026\n';
+            prompt += 'Estudiante: '+nombreCompleto+' | '+d.email+'\n';
+            prompt += 'Personaje principal: "'+d.personaje+'" | Tipo: '+(d.tipo.join('/')||'Infantil')+' | Estilo: '+(d.estilo.join('/')||'Libre')+'\n';
+            prompt += 'Paleta: '+d.colores.join(', ')+' | Expresión: '+d.expresion+'\n';
+            if (d.secundarios && d.secundarios.length > 0) {
+                prompt += 'Personajes secundarios: '+d.secundarios.map(function(s){ return '"'+s.nombre+'" ('+s.rol+')'; }).join(' | ')+'\n';
+            }
+            prompt += '════════════════════════════════════════════════════\n\n';
+            prompt += 'INSTRUCCIÓN GENERAL:\n';
+            prompt += 'Diseña una infografía narrativa de personaje infantil en formato vertical A3 (297×420mm) o equivalente digital (1240×1754px a 150ppi). El personaje "'+d.personaje+'" actúa como guía visual y narrador de todo el contenido. Público objetivo: '+d.edad+'.\n';
+            unidades.forEach(function(u, i) {
+                prompt += '\n──────────────────────────────────────────\n';
+                prompt += 'BLOQUE '+(i+1)+': '+u.titulo+'\n';
+                prompt += 'Tipo de bloque: '+u.tipo+'\n\n';
+                prompt += u.prompt+'\n\n';
+                prompt += '📸 IMAGEN SUGERIDA: '+u.imagen+'\n';
+            });
+            prompt += '\n════════════════════════════════════════════════════\n';
+            prompt += 'NOTA TÉCNICA:\n';
+            prompt += '- Formato: A3 vertical / 1240×1754px\n';
+            prompt += '- Tipografías: máximo 2 familias (display + cuerpo)\n';
+            prompt += '- Paleta: '+d.colores.join(', ')+' + blanco/negro\n';
+            prompt += '- Estilo: '+(d.estilo.join('/')||'Libre')+'\n';
+            prompt += '- Personajes: "'+d.personaje+'"'+(d.secundarios.length ? ' + '+d.secundarios.map(function(s){return '"'+s.nombre+'"';}).join(', ') : '')+'\n';
+            prompt += '- Enviar a: mquiroz@idc.edu.pe\n';
+            prompt += '════════════════════════════════════════════════════';
+            return prompt;
+        }
+
+        var _promptCompletoCache = '';
+
+        function abrirModalPromptInfografia() {
+            updatePreview();
+            var d = recopilarDatosFormulario();
+            var unidades = construirUnidades(d);
+            _promptCompletoCache = construirPromptCompleto(d, unidades);
+
+            var container = document.getElementById('pimUnidades');
+            container.innerHTML = unidades.map(function(u, i) {
+                return '<div class="pim-unidad">' +
+                    '<div class="pim-unidad-header">' +
+                        '<div class="pim-num">'+(i+1)+'</div>' +
+                        '<div class="pim-unidad-title">'+u.titulo+'</div>' +
+                        '<div class="pim-unidad-badge">'+u.tipo+'</div>' +
+                    '</div>' +
+                    '<div class="pim-prompt-text">'+u.prompt.replace(/\n/g,'<br>').replace(/•/g,'&bull;')+'</div>' +
+                    '<div class="pim-img-sugg"><strong>💡 IMAGEN SUGERIDA</strong>'+u.imagen+'</div>' +
+                '</div>';
+            }).join('');
+
+            document.getElementById('pimFullPrompt').textContent = _promptCompletoCache;
+            document.getElementById('pimFullPrompt').classList.remove('show');
+            document.getElementById('togglePromptLabel').textContent = 'Ver prompt completo para copiar';
+            document.getElementById('promptInfografiaModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModalPrompt() {
+            document.getElementById('promptInfografiaModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function togglePromptCompleto() {
+            var pre = document.getElementById('pimFullPrompt');
+            var lbl = document.getElementById('togglePromptLabel');
+            var ico = document.getElementById('togglePromptIcon');
+            pre.classList.toggle('show');
+            if (pre.classList.contains('show')) {
+                lbl.textContent = 'Ocultar prompt completo';
+                ico.className = 'fas fa-eye-slash';
+            } else {
+                lbl.textContent = 'Ver prompt completo para copiar';
+                ico.className = 'fas fa-code';
+            }
+        }
+
+        function copiarPromptCompleto() {
+            if (!_promptCompletoCache) return;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(_promptCompletoCache).then(function() {
+                    var btn = document.querySelector('.pim-actions .btn-purple');
+                    var orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                    btn.style.background = 'linear-gradient(135deg, #00d9a5, #00b894)';
+                    setTimeout(function(){ btn.innerHTML = orig; btn.style.background = ''; }, 2500);
+                });
+            } else {
+                var el = document.getElementById('pimFullPrompt');
+                el.classList.add('show');
+                document.execCommand('copy');
+            }
+        }
+
+        // ══════════════════════════════════════════════════════
+        //  GENERADOR DE INFORME PDF
+        // ══════════════════════════════════════════════════════
+        function abrirModalPDF() {
+            updatePreview();
+            var d = recopilarDatosFormulario();
+            var unidades = construirUnidades(d);
+            if (!_promptCompletoCache) _promptCompletoCache = construirPromptCompleto(d, unidades);
+            var nombreCompleto = (d.nombres+' '+d.apellidos).trim() || 'No completado';
+            var now = new Date();
+            var fecha = now.toLocaleDateString('es-PE', { year:'numeric', month:'long', day:'numeric' });
+
+            function row(lbl, val) {
+                return '<div class="pdf-field-row"><span class="pdf-field-label">'+lbl+'</span><span class="pdf-field-value">'+(val||'—')+'</span></div>';
+            }
+
+            var secHTML = '';
+            if (d.secundarios && d.secundarios.length > 0) {
+                secHTML = d.secundarios.map(function(s) {
+                    return '<div style="background:#f8f6f3;border-left:3px solid #a855f7;padding:0.75rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.75rem;">' +
+                        '<div style="font-weight:700;color:#7c3aed;font-size:0.9rem;margin-bottom:0.5rem;">#'+s.num+' — '+s.nombre+' <span style="font-weight:400;color:#888;font-size:0.82rem;">('+s.rol+')</span></div>' +
+                        row('Tipo / especie', s.tipo) +
+                        row('Edad', s.edad) +
+                        row('Colores', s.color) +
+                        row('Función', s.funcion) +
+                        '<div style="font-size:0.82rem;color:#555;margin-top:0.4rem;"><strong>Descripción:</strong> '+s.desc+'</div>' +
+                    '</div>';
+                }).join('');
+            } else {
+                secHTML = '<div style="font-size:0.85rem;color:#888;padding:0.5rem;">No se registraron personajes secundarios.</div>';
+            }
+
+            document.getElementById('pdfBody').innerHTML =
+                '<p class="pdf-section-title">I. DATOS DEL ESTUDIANTE</p>' +
+                row('Estudiante', nombreCompleto) +
+                row('Correo electrónico', d.email) +
+                row('Código', d.codigo) +
+                row('Fecha de generación', fecha) +
+                '<p class="pdf-section-title">II. PERSONAJE PRINCIPAL</p>' +
+                row('Nombre del personaje', d.personaje) +
+                row('Edad del personaje', d.edad) +
+                row('Tipo de personaje', d.tipo.join(', ')||'No seleccionado') +
+                row('Estilo de diseño', d.estilo.join(', ')||'No seleccionado') +
+                row('Expresión dominante', d.expresion) +
+                row('Paleta de colores', d.colores.join(', ')) +
+                '<p class="pdf-section-title">III. PERSONAJES SECUNDARIOS</p>' +
+                secHTML +
+                '<p class="pdf-section-title">IV. DESCRIPCIÓN NARRATIVA</p>' +
+                '<div style="font-size:0.88rem;color:#333;line-height:1.75;padding:0.75rem;background:#f8f6f3;border-radius:8px;border-left:3px solid #e94560;">'+(d.descripcion||'—')+'</div>' +
+                '<p class="pdf-section-title">V. PROMPT PARA INFOGRAFÍA</p>' +
+                '<div class="pdf-prompt-box">'+_promptCompletoCache+'</div>' +
+                '<p class="pdf-section-title">VI. FUENTES BIBLIOGRÁFICAS</p>' +
+                (d.fuentes.length ? d.fuentes.map(function(f,i){ return row('['+(i+1)+']', f); }).join('') : row('Estado','No registradas')) +
+                '<p class="pdf-section-title">VII. CRÉDITOS DE IMÁGENES</p>' +
+                (d.creditos.length ? d.creditos.map(function(c,i){ return row('['+(i+1)+']', c); }).join('') : row('Estado','No registrados')) +
+                '<p class="pdf-section-title">VIII. DECLARACIÓN DE AUTORÍA</p>' +
+                '<div style="font-size:0.85rem;color:#444;line-height:1.7;padding:0.75rem;background:#f8f6f3;border-radius:8px;">'+(d.copyright||'—')+'</div>';
+
+            document.getElementById('pdfModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModalPDF() {
+            document.getElementById('pdfModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function imprimirInforme() { window.print(); }
+
+        document.getElementById('promptInfografiaModal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalPrompt();
+        });
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalPDF();
+        });
 
     </script>
 </body>
